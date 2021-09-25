@@ -15,6 +15,9 @@
 
 static char *(p_ambw_values[]) = {"single", "double", NULL};
 static char *(p_bg_values[]) = {"light", "dark", NULL};
+#ifdef FEAT_CLPUM
+static char *(p_clcot_values[]) = {"menu", "menuone", "noinsert", "noselect", NULL};
+#endif
 static char *(p_bkc_values[]) = {"yes", "auto", "no", "breaksymlink", "breakhardlink", NULL};
 static char *(p_bo_values[]) = {"all", "backspace", "cursor", "complete",
 				 "copy", "ctrlg", "error", "esc", "ex",
@@ -93,7 +96,6 @@ static char *(p_scl_values[]) = {"yes", "no", "auto", "number", NULL};
 static char *(p_twt_values[]) = {"winpty", "conpty", "", NULL};
 #endif
 
-static int check_opt_strings(char_u *val, char **values, int list);
 static int opt_strings_flags(char_u *val, char **values, unsigned *flagp, int list);
 
 /*
@@ -921,6 +923,17 @@ ambw_end:
 	else
 	    errmsg = e_invarg;
     }
+
+#ifdef FEAT_CLPUM
+    /* 'clcompleteopt' */
+    else if (varp == &p_clcot)
+    {
+	if (check_opt_strings(p_clcot, p_clcot_values, TRUE) != OK)
+	    errmsg = e_invarg;
+	else
+	    clpum_completeopt_was_set();
+    }
+#endif
 
     // 'wildmode'
     else if (varp == &p_wim)
@@ -2512,7 +2525,7 @@ ambw_end:
  * Return OK for correct value, FAIL otherwise.
  * Empty is always OK.
  */
-    static int
+    int
 check_opt_strings(
     char_u	*val,
     char	**values,

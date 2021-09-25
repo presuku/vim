@@ -4144,7 +4144,12 @@ showmode(void)
     do_mode = ((p_smd && msg_silent == 0)
 	    && ((State & INSERT)
 		|| restart_edit != NUL
-		|| VIsual_active));
+		|| VIsual_active
+#ifdef FEAT_CLPUM
+		|| (clpum_compl_active()
+		    && p_ch > (get_cmdline_len() + 1) / Columns + 1)
+#endif
+		));
     if (do_mode || reg_recording != 0)
     {
 	if (skip_showmode())

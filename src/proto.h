@@ -68,6 +68,7 @@ extern int _stricoll(char *a, char *b);
 # include "cindent.pro"
 # include "clientserver.pro"
 # include "clipboard.pro"
+# include "clpum.pro"
 # include "cmdexpand.pro"
 # include "cmdhist.pro"
 # include "if_cscope.pro"

@@ -358,6 +358,7 @@ typedef enum {
 #define WIM_LONGEST	0x02
 #define WIM_LIST	0x04
 #define WIM_BUFLASTUSED	0x08
+#define WIM_POPUP	0x10
 
 // arguments for can_bs()
 // each defined char should be unique over all values
@@ -490,6 +491,12 @@ EXTERN long	p_cwh;		// 'cmdwinheight'
 #endif
 #ifdef FEAT_CLIPBOARD
 EXTERN char_u	*p_cb;		// 'clipboard'
+#endif
+#ifdef FEAT_CLPUM
+EXTERN char_u	*p_clcfu;	/* 'clcompletefunc' */
+EXTERN char_u	*p_clcot;	/* 'clcompleteopt' */
+EXTERN long	p_clph;		/* 'clpumheight' */
+EXTERN long	p_clpw;		/* 'clpumwidth' */
 #endif
 EXTERN long	p_ch;		// 'cmdheight'
 #ifdef FEAT_FOLDING

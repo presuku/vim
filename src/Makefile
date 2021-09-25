@@ -1603,6 +1603,7 @@ BASIC_SRC = \
 	cindent.c \
 	clientserver.c \
 	clipboard.c \
+	clpum.c \
 	cmdexpand.c \
 	cmdhist.c \
 	crypt.c \
@@ -1760,6 +1761,7 @@ OBJ_COMMON = \
 	objects/cindent.o \
 	objects/clientserver.o \
 	objects/clipboard.o \
+	objects/clpum.o \
 	objects/cmdexpand.o \
 	objects/cmdhist.o \
 	objects/crypt.o \
@@ -1933,6 +1935,7 @@ PRO_AUTO = \
 	cindent.pro \
 	clientserver.pro \
 	clipboard.pro \
+	clpum.pro \
 	cmdexpand.pro \
 	cmdhist.pro \
 	crypt.pro \
@@ -3192,6 +3195,9 @@ objects/clientserver.o: clientserver.c
 objects/clipboard.o: clipboard.c
 	$(CCC) -o $@ clipboard.c
 
+objects/clpum.o: clpum.c
+	$(CCC) -o $@ clpum.c
+
 objects/cmdexpand.o: cmdexpand.c
 	$(CCC) -o $@ cmdexpand.c
 
@@ -3769,6 +3775,9 @@ objects/clipboard.o: clipboard.c vim.h protodef.h auto/config.h feature.h os_uni
  auto/osdef.h ascii.h keymap.h term.h macros.h option.h beval.h \
  proto/gui_beval.pro structs.h regexp.h gui.h alloc.h ex_cmds.h spell.h \
  proto.h errors.h globals.h
+objects/clpum.o: clpum.c vim.h auto/config.h feature.h os_unix.h auto/osdef.h \
+ ascii.h keymap.h term.h macros.h option.h beval.h proto/gui_beval.pro \
+ structs.h regexp.h gui.h alloc.h ex_cmds.h spell.h proto.h globals.h
 objects/cmdexpand.o: cmdexpand.c vim.h protodef.h auto/config.h feature.h \
  os_unix.h auto/osdef.h ascii.h keymap.h term.h macros.h option.h beval.h \
  proto/gui_beval.pro structs.h regexp.h gui.h alloc.h ex_cmds.h spell.h \

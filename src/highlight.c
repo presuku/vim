@@ -154,6 +154,12 @@ static char *(highlight_init_both[]) = {
 #endif
     "default link QuickFixLine Search",
     CENT("Normal cterm=NONE", "Normal gui=NONE"),
+#ifdef FEAT_CLPUM
+    "default link ClPmenuSbar PmenuSbar",
+    "default link ClPmenuThumb PmenuThumb",
+    "default link ClPmenu Pmenu",
+    "default link ClPmenuSel PmenuSel",
+#endif
     NULL
 };
 

@@ -136,7 +136,11 @@ redraw_for_cursorline(win_T *wp)
 #endif
 		)
 	    && (wp->w_valid & VALID_CROW) == 0
-	    && !pum_visible())
+	    && !pum_visible()
+#ifdef FEAT_CLPUM
+	    && !clpum_visible()
+#endif
+	    )
     {
 	if (wp->w_p_rnu)
 	    // win_line() will redraw the number column only.
@@ -825,7 +829,11 @@ validate_virtcol_win(win_T *wp)
 	getvvcol(wp, &wp->w_cursor, NULL, &(wp->w_virtcol), NULL);
 	wp->w_valid |= VALID_VIRTCOL;
 #ifdef FEAT_SYN_HL
-	if (wp->w_p_cuc && !pum_visible())
+	if (wp->w_p_cuc && !pum_visible()
+# ifdef FEAT_CLPUM
+		&& !clpum_visible()
+# endif
+	    )
 	    redraw_win_later(wp, SOME_VALID);
 #endif
     }
@@ -1196,7 +1204,11 @@ curs_columns(
 #ifdef FEAT_SYN_HL
     // Redraw when w_virtcol changes and 'cursorcolumn' is set
     if (curwin->w_p_cuc && (curwin->w_valid & VALID_VIRTCOL) == 0
-	    && !pum_visible())
+	    && !pum_visible()
+# ifdef FEAT_CLPUM
+	    && !clpum_visible()
+# endif
+	    )
 	redraw_later(SOME_VALID);
 #endif
 #if defined(FEAT_PROP_POPUP) && defined(FEAT_TERMINAL)

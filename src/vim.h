@@ -1272,6 +1272,7 @@ enum auto_event
     EVENT_BUFWRITECMD,		// write buffer using command
     EVENT_BUFWRITEPOST,		// after writing a buffer
     EVENT_BUFWRITEPRE,		// before writing a buffer
+    EVENT_CLCOMPLETEDONE,	// after finishing cmdline complete
     EVENT_CMDLINECHANGED,	// command line was modified
     EVENT_CMDLINEENTER,		// after entering the command line
     EVENT_CMDLINELEAVE,		// before leaving the command line
@@ -1416,6 +1417,10 @@ typedef enum
     , HLF_PSI	    // popup menu selected item
     , HLF_PSB	    // popup menu scrollbar
     , HLF_PST	    // popup menu scrollbar thumb
+    , HLF_CLPNI	    /* cmd-line popup menu normal item */
+    , HLF_CLPSI	    /* cmd-line popup menu selected item */
+    , HLF_CLPSB	    /* cmd-line popup menu scrollbar */
+    , HLF_CLPST	    /* cmd-line popup menu scrollbar thumb */
     , HLF_TP	    // tabpage line
     , HLF_TPS	    // tabpage line selected
     , HLF_TPF	    // tabpage line filler
@@ -1434,8 +1439,8 @@ typedef enum
 		  'n', 'a', 'b', 'N', 'r', 's', 'S', 'c', 't', 'v', 'V', \
 		  'w', 'W', 'f', 'F', 'A', 'C', 'D', 'T', '-', '>', \
 		  'B', 'P', 'R', 'L', \
-		  '+', '=', 'x', 'X', '*', '#', '_', '!', '.', 'o', 'q', \
-		  'z', 'Z'}
+		  '+', '=', 'x', 'X', '0', '1', 'y', 'Y', \
+		  '*', '#', '_', '!', '.', 'o', 'q', 'z', 'Z'}
 
 /*
  * Boolean constants
@@ -2040,7 +2045,8 @@ typedef int sock_T;
 #define VV_ARGV		96
 #define VV_COLLATE      97
 #define VV_EXITING	98
-#define VV_LEN		99	// number of v: vars
+#define VV_CLCOMPLETED_ITEM 99
+#define VV_LEN		100	// number of v: vars
 
 // used for v_number in VAR_BOOL and VAR_SPECIAL
 #define VVAL_FALSE	0L	// VAR_BOOL

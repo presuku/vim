@@ -167,6 +167,11 @@ static char *(features[]) =
 #else
 	"-clipboard",
 #endif
+#ifdef FEAT_CLPUM
+	"+clpum",
+#else
+	"-clpum",
+#endif
 	"+cmdline_compl",
 	"+cmdline_hist",
 #ifdef FEAT_CMDL_INFO

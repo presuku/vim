@@ -737,6 +737,7 @@ OBJ = \
 	$(OUTDIR)/cindent.o \
 	$(OUTDIR)/clientserver.o \
 	$(OUTDIR)/clipboard.o \
+	$(OUTDIR)/clpum.o \
 	$(OUTDIR)/cmdexpand.o \
 	$(OUTDIR)/cmdhist.o \
 	$(OUTDIR)/crypt.o \

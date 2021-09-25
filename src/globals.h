@@ -151,6 +151,20 @@ EXTERN int	exec_from_reg INIT(= FALSE);	// executing register
 
 EXTERN int	screen_cleared INIT(= FALSE);	// screen has been cleared
 
+#ifdef FEAT_CLPUM
+/*
+ * Variables for Command-line mode completion.
+ */
+
+/* Length in bytes of the text being completed (this is deleted to be replaced
+ * by the match.) */
+EXTERN int	clpum_compl_length INIT(= 0);
+
+/* Set when character typed while looking for matches and it means we should
+ * stop looking for matches. */
+EXTERN int	clpum_compl_interrupted INIT(= FALSE);
+#endif
+
 /*
  * When '$' is included in 'cpoptions' option set:
  * When a change command is given that deletes only part of a line, a dollar

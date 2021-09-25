@@ -134,7 +134,15 @@ $VIM_POSIX	vi_diff.txt	/*$VIM_POSIX*
 'cinoptions'	options.txt	/*'cinoptions'*
 'cinw'	options.txt	/*'cinw'*
 'cinwords'	options.txt	/*'cinwords'*
+'clcfu'	options.txt	/*'clcfu'*
+'clcompletefunc'	options.txt	/*'clcompletefunc'*
+'clcompleteopt'	options.txt	/*'clcompleteopt'*
+'clcot'	options.txt	/*'clcot'*
 'clipboard'	options.txt	/*'clipboard'*
+'clph'	options.txt	/*'clph'*
+'clpumheight'	options.txt	/*'clpumheight'*
+'clpumwidth'	options.txt	/*'clpumwidth'*
+'clpw'	options.txt	/*'clpw'*
 'cm'	options.txt	/*'cm'*
 'cmdheight'	options.txt	/*'cmdheight'*
 'cmdwinheight'	options.txt	/*'cmdwinheight'*
@@ -1292,6 +1300,7 @@ $VIM_POSIX	vi_diff.txt	/*$VIM_POSIX*
 +clientserver	various.txt	/*+clientserver*
 +clipboard	various.txt	/*+clipboard*
 +clipboard_working	various.txt	/*+clipboard_working*
++clpum	various.txt	/*+clpum*
 +cmd	editing.txt	/*+cmd*
 +cmdline_compl	various.txt	/*+cmdline_compl*
 +cmdline_hist	various.txt	/*+cmdline_hist*
@@ -5878,6 +5887,7 @@ cmdbang-variable	eval.txt	/*cmdbang-variable*
 cmdline-arguments	vi_diff.txt	/*cmdline-arguments*
 cmdline-changed	version5.txt	/*cmdline-changed*
 cmdline-completion	cmdline.txt	/*cmdline-completion*
+cmdline-completion-menu	cmdline.txt	/*cmdline-completion-menu*
 cmdline-editing	cmdline.txt	/*cmdline-editing*
 cmdline-history	cmdline.txt	/*cmdline-history*
 cmdline-lines	cmdline.txt	/*cmdline-lines*
@@ -7303,6 +7313,10 @@ hit-enter-prompt	message.txt	/*hit-enter-prompt*
 hit-return	message.txt	/*hit-return*
 hitest.vim	syntax.txt	/*hitest.vim*
 hjkl	usr_02.txt	/*hjkl*
+hl-ClPmenu	syntax.txt	/*hl-ClPmenu*
+hl-ClPmenuSbar	syntax.txt	/*hl-ClPmenuSbar*
+hl-ClPmenuSel	syntax.txt	/*hl-ClPmenuSel*
+hl-ClPmenuThumb	syntax.txt	/*hl-ClPmenuThumb*
 hl-ColorColumn	syntax.txt	/*hl-ColorColumn*
 hl-Conceal	syntax.txt	/*hl-Conceal*
 hl-Cursor	syntax.txt	/*hl-Cursor*

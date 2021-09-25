@@ -343,6 +343,7 @@ NEW_TESTS_RES = \
 	test_cjk_linebreak.res \
 	test_clientserver.res \
 	test_close_count.res \
+	test_clpum.res \
 	test_cmdline.res \
 	test_command_count.res \
 	test_comments.res \

@@ -33,6 +33,9 @@ static void f_call(typval_T *argvars, typval_T *rettv);
 static void f_changenr(typval_T *argvars, typval_T *rettv);
 static void f_char2nr(typval_T *argvars, typval_T *rettv);
 static void f_charcol(typval_T *argvars, typval_T *rettv);
+#ifdef FEAT_CLPUM
+static void f_clpumvisible(typval_T *argvars, typval_T *rettv);
+#endif
 static void f_col(typval_T *argvars, typval_T *rettv);
 static void f_confirm(typval_T *argvars, typval_T *rettv);
 static void f_copy(typval_T *argvars, typval_T *rettv);
@@ -1271,6 +1274,10 @@ static funcentry_T global_functions[] =
 			ret_number,	    f_cindent},
     {"clearmatches",	0, 1, FEARG_1,	    arg1_number,
 			ret_void,	    f_clearmatches},
+#ifdef FEAT_CLPUM
+   {"clpumvisible",	0, 0, 0,	    NULL,
+       		ret_number,	f_clpumvisible},
+#endif
     {"col",		1, 1, FEARG_1,	    arg1_string_or_list_any,
 			ret_number,	    f_col},
     {"complete",	2, 2, FEARG_2,	    arg2_number_list,
@@ -2928,6 +2935,20 @@ get_optional_window(typval_T *argvars, int idx)
     }
     return win;
 }
+
+#ifdef FEAT_CLPUM
+/*
+ * "clpumvisible()" function
+ */
+    static void
+f_clpumvisible(typval_T *argvars UNUSED, typval_T *rettv)
+{
+    if (clpum_visible())
+	rettv->vval.v_number = 1;
+    else
+	rettv->vval.v_number = 0;
+}
+#endif
 
 /*
  * "col(string)" function
@@ -5033,6 +5054,13 @@ f_has(typval_T *argvars, typval_T *rettv)
 		},
 	{"clipboard",
 #ifdef FEAT_CLIPBOARD
+		1
+#else
+		0
+#endif
+		},
+	{"clpum",
+#ifdef FEAT_CLPUM
 		1
 #else
 		0

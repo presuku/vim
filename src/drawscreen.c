@@ -331,6 +331,11 @@ update_screen(int type_arg)
     // May need to redraw the popup menu.
     pum_will_redraw = save_pum_will_redraw;
     pum_may_redraw();
+#ifdef FEAT_CLPUM
+    /* May need to redraw the command-line popup menu. */
+    if (clpum_visible())
+	clpum_redraw();
+#endif
 
     // Reset b_mod_set flags.  Going through all windows is probably faster
     // than going through all buffers (there could be many buffers).
@@ -435,7 +440,13 @@ win_redr_status(win_T *wp, int ignore_pum UNUSED)
     else if (!redrawing()
 	    // don't update status line when popup menu is visible and may be
 	    // drawn over it, unless it will be redrawn later
-	    || (!ignore_pum && pum_visible()))
+	    || (!ignore_pum && pum_visible())
+#ifdef FEAT_CLPUM
+	    /* don't update status line when command-line popup menu is visible
+	     * and may be drawn over it */
+	    || clpum_visible()
+#endif
+	    )
     {
 	// Don't redraw right now, do it later.
 	wp->w_redr_status = TRUE;
@@ -595,7 +606,11 @@ showruler(int always)
 {
     if (!always && !redrawing())
 	return;
-    if (pum_visible())
+    if (pum_visible()
+#ifdef FEAT_CLPUM
+	    || clpum_visible()
+#endif
+	)
     {
 	// Don't redraw right now, do it later.
 	curwin->w_redr_status = TRUE;
@@ -662,6 +677,12 @@ win_redr_ruler(win_T *wp, int always, int ignore_pum)
     // Except when the popup menu will be redrawn anyway.
     if (!ignore_pum && pum_visible())
 	return;
+#ifdef FEAT_CLPUM
+    /* Don't draw the ruler when the command-line popup menu is visible, it may
+     * overlap. */
+    if (clpum_visible())
+	return;
+#endif
 
 #ifdef FEAT_STL_OPT
     if (*p_ruf)

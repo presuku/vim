@@ -42,6 +42,7 @@ SRC_ALL =	\
 		src/cindent.c \
 		src/clientserver.c \
 		src/clipboard.c \
+		src/clpum.c \
 		src/cmdexpand.c \
 		src/cmdhist.c \
 		src/crypt.c \
@@ -227,6 +228,7 @@ SRC_ALL =	\
 		src/proto/cindent.pro \
 		src/proto/clientserver.pro \
 		src/proto/clipboard.pro \
+		src/proto/clpum.pro \
 		src/proto/cmdexpand.pro \
 		src/proto/cmdhist.pro \
 		src/proto/crypt.pro \

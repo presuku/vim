@@ -2547,6 +2547,27 @@ typedef enum {
     POPPOS_NONE
 } poppos_T;
 
+#ifdef FEAT_CLPUM
+/*
+ * Structure used to store one match for insert completion.
+ */
+typedef struct clpum_compl_S clpum_compl_T;
+struct clpum_compl_S
+{
+    clpum_compl_T	*cp_next;
+    clpum_compl_T	*cp_prev;
+    char_u	*cp_str;	/* matched text */
+    char	cp_icase;	/* TRUE or FALSE: ignore case */
+    char_u	*(cp_text[5]);	/* text for the menu */
+    char_u	*cp_fname;	/* file containing the match, allocated when
+				 * cp_flags has FREE_FNAME */
+    int		cp_flags;	/* ORIGINAL_TEXT or FREE_FNAME */
+    int		cp_number;	/* sequence number */
+};
+
+#endif
+
+
 typedef enum {
     POPCLOSE_NONE,
     POPCLOSE_BUTTON,

@@ -3968,6 +3968,12 @@ gui_drag_scrollbar(scrollbar_T *sb, long value, int still_dragging)
     if (cmdwin_type != 0 && sb->wp != curwin)
 	return;
 #endif
+#ifdef FEAT_CLPUM
+    /* Disallow scrolling the current window when the command-line completion
+     * popup menu is visible. */
+    if (clpum_visible())
+	return;
+#endif
 
     if (still_dragging)
     {
@@ -4412,6 +4418,11 @@ gui_do_scroll(void)
 #ifdef FEAT_DIFF
     int		old_topfill;
 #endif
+#ifdef FEAT_CLPUM
+    /* May need to redraw the command-line popup menu. */
+    if (clpum_visible())
+	clpum_redraw();
+#endif
 
     for (wp = firstwin, i = 0; i < current_scrollbar; wp = W_NEXT(wp), i++)
 	if (wp == NULL)
@@ -4480,7 +4491,11 @@ gui_do_scroll(void)
     {
 	int type = VALID;
 
-	if (pum_visible())
+	if (pum_visible()
+#ifdef FEAT_CLPUM
+		|| clpum_visible()
+#endif
+	    )
 	{
 	    type = NOT_VALID;
 	    wp->w_lines_valid = 0;

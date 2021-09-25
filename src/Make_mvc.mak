@@ -747,6 +747,7 @@ OBJ = \
 	$(OUTDIR)\cindent.obj \
 	$(OUTDIR)\clientserver.obj \
 	$(OUTDIR)\clipboard.obj \
+	$(OUTDIR)\clpum.obj \
 	$(OUTDIR)\cmdexpand.obj \
 	$(OUTDIR)\cmdhist.obj \
 	$(OUTDIR)\crypt.obj \
@@ -1571,6 +1572,8 @@ $(OUTDIR)/clientserver.obj:	$(OUTDIR) clientserver.c  $(INCL)
 
 $(OUTDIR)/clipboard.obj:	$(OUTDIR) clipboard.c  $(INCL)
 
+$(OUTDIR)/clpum.obj:	$(OUTDIR) clpum.c  $(INCL)
+
 $(OUTDIR)/cmdexpand.obj:	$(OUTDIR) cmdexpand.c  $(INCL)
 
 $(OUTDIR)/cmdhist.obj:	$(OUTDIR) cmdhist.c  $(INCL)
@@ -1948,6 +1951,7 @@ proto.h: \
 	proto/cindent.pro \
 	proto/clientserver.pro \
 	proto/clipboard.pro \
+	proto/clpum.pro \
 	proto/cmdexpand.pro \
 	proto/cmdhist.pro \
 	proto/crypt.pro \

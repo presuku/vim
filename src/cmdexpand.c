@@ -2628,6 +2628,10 @@ globpath(
  */
     int
 wildmenu_translate_key(
+#ifdef FEAT_CLPUM
+	clpum_compl_T	*clpum_compl_shown_match,
+	int		clpum_compl_started,
+#endif
 	cmdline_info_T	*cclp,
 	int		key,
 	expand_T	*xp,
@@ -2644,11 +2648,27 @@ wildmenu_translate_key(
     }
     // Hitting CR after "emenu Name.": complete submenu
     if (xp->xp_context == EXPAND_MENUNAMES && p_wmnu
-	    && cclp->cmdpos > 1
+	    && (c == '\n' || c == '\r' || c == K_KENTER))
+    {
+# ifdef FEAT_CLPUM
+	if (clpum_compl_started)
+	{
+	    int len = (int)STRLEN(clpum_compl_shown_match->cp_str);
+
+	    if (len > 1
+		&& clpum_compl_shown_match->cp_str[len - 1] == '.'
+		&& clpum_compl_shown_match->cp_str[len - 2] != '\\')
+		c = K_RIGHT;
+	}
+	else
+# endif
+	if (cclp->cmdpos > 1
 	    && cclp->cmdbuff[cclp->cmdpos - 1] == '.'
 	    && cclp->cmdbuff[cclp->cmdpos - 2] != '\\'
-	    && (c == '\n' || c == '\r' || c == K_KENTER))
-	c = K_DOWN;
+	    )
+	    c = K_DOWN;
+
+    }
 
     return c;
 }
@@ -2657,7 +2677,7 @@ wildmenu_translate_key(
  * Delete characters on the command line, from "from" to the current
  * position.
  */
-    static void
+    void
 cmdline_del(cmdline_info_T *cclp, int from)
 {
     mch_memmove(cclp->cmdbuff + from, cclp->cmdbuff + cclp->cmdpos,
@@ -2667,10 +2687,24 @@ cmdline_del(cmdline_info_T *cclp, int from)
 }
 
 /*
+ * Return TRUE if c is expected key
+ */
+#ifdef FEAT_CLPUM
+#define IS_SPECIAL_KEY( c, normal_key, clpum_key ) ((!clpum_compl_started && c == normal_key) \
+						   || (clpum_compl_started && c == clpum_key))
+#else
+#define IS_SPECIAL_KEY( c, normal_key, clpum_key ) (c == normal_key)
+#endif
+
+/*
  * Handle a key pressed when wild menu is displayed
  */
     int
-wildmenu_process_key(cmdline_info_T *cclp, int key, expand_T *xp)
+wildmenu_process_key(
+#ifdef FEAT_CLPUM
+	int	clpum_compl_started,
+#endif
+	 cmdline_info_T *cclp, int key, expand_T *xp)
 {
     int		c = key;
     int		i;
@@ -2682,20 +2716,29 @@ wildmenu_process_key(cmdline_info_T *cclp, int key, expand_T *xp)
     // Special translations for 'wildmenu'
     if (xp->xp_context == EXPAND_MENUNAMES)
     {
-	// Hitting <Down> after "emenu Name.": complete submenu
-	if (c == K_DOWN && cclp->cmdpos > 0
+#ifdef FEAT_CLPUM
+	int c_orig = c;
+
+	if (clpum_compl_started && (c == K_RIGHT || c == K_LEFT))
+	{
+	    clpum_compl_delete(cclp);
+	    clpum_compl_insert();
+	}
+#endif
+	// Hitting <Down>/<Right> after "emenu Name.": complete submenu
+	if (IS_SPECIAL_KEY(c, K_DOWN, K_RIGHT) && cclp->cmdpos > 0
 		&& cclp->cmdbuff[cclp->cmdpos - 1] == '.')
 	{
 	    c = p_wc;
 	    KeyTyped = TRUE;  // in case the key was mapped
 	}
-	else if (c == K_UP)
+	else if (IS_SPECIAL_KEY(c, K_UP, K_LEFT))
 	{
-	    // Hitting <Up>: Remove one submenu name in front of the
+	    // Hitting <Up>/<Left>: Remove one submenu name in front of the
 	    // cursor
 	    int found = FALSE;
 
-	    j = (int)(xp->xp_pattern - cclp->cmdbuff);
+	    j = (int)(xp->xp_pattern - xp->xp_line);
 	    i = 0;
 	    while (--j > 0)
 	    {
@@ -2725,11 +2768,19 @@ wildmenu_process_key(cmdline_info_T *cclp, int key, expand_T *xp)
 	    KeyTyped = TRUE;  // in case the key was mapped
 	    xp->xp_context = EXPAND_NOTHING;
 	}
+
+#ifdef FEAT_CLPUM
+	if (c != c_orig && c == p_wc)
+	    clpum_compl_restart(TRUE);
+#endif
     }
     if ((xp->xp_context == EXPAND_FILES
 		|| xp->xp_context == EXPAND_DIRECTORIES
 		|| xp->xp_context == EXPAND_SHELLCMD))
     {
+#ifdef FEAT_CLPUM
+	int c_orig = c;
+#endif
 	char_u upseg[5];
 
 	upseg[0] = PATHSEP;
@@ -2738,7 +2789,14 @@ wildmenu_process_key(cmdline_info_T *cclp, int key, expand_T *xp)
 	upseg[3] = PATHSEP;
 	upseg[4] = NUL;
 
-	if (c == K_DOWN
+#ifdef FEAT_CLPUM
+	if (clpum_compl_started && (c == K_RIGHT || c == K_LEFT))
+	{
+	    clpum_compl_delete(cclp);
+	    clpum_compl_insert();
+	}
+#endif
+	if (IS_SPECIAL_KEY(c, K_DOWN, K_RIGHT)
 		&& cclp->cmdpos > 0
 		&& cclp->cmdbuff[cclp->cmdpos - 1] == PATHSEP
 		&& (cclp->cmdpos < 3
@@ -2749,13 +2807,14 @@ wildmenu_process_key(cmdline_info_T *cclp, int key, expand_T *xp)
 	    c = p_wc;
 	    KeyTyped = TRUE;  // in case the key was mapped
 	}
-	else if (STRNCMP(xp->xp_pattern, upseg + 1, 3) == 0 && c == K_DOWN)
+	else if (STRNCMP(xp->xp_pattern, upseg + 1, 3) == 0
+		 && IS_SPECIAL_KEY(c, K_DOWN, K_RIGHT))
 	{
 	    // If in a direct ancestor, strip off one ../ to go down
 	    int found = FALSE;
 
 	    j = cclp->cmdpos;
-	    i = (int)(xp->xp_pattern - cclp->cmdbuff);
+	    i = (int)(xp->xp_pattern - xp->xp_line);
 	    while (--j > i)
 	    {
 		if (has_mbyte)
@@ -2776,13 +2835,13 @@ wildmenu_process_key(cmdline_info_T *cclp, int key, expand_T *xp)
 		KeyTyped = TRUE;  // in case the key was mapped
 	    }
 	}
-	else if (c == K_UP)
+	else if (IS_SPECIAL_KEY(c, K_UP, K_LEFT))
 	{
 	    // go up a directory
 	    int found = FALSE;
 
 	    j = cclp->cmdpos - 1;
-	    i = (int)(xp->xp_pattern - cclp->cmdbuff);
+	    i = (int)(xp->xp_pattern - xp->xp_line);
 	    while (--j > i)
 	    {
 		if (has_mbyte)
@@ -2828,6 +2887,10 @@ wildmenu_process_key(cmdline_info_T *cclp, int key, expand_T *xp)
 	    c = p_wc;
 	    KeyTyped = TRUE;
 	}
+#ifdef FEAT_CLPUM
+	if (c != c_orig && c == p_wc)
+	    clpum_compl_restart(TRUE);
+#endif
     }
 
     return c;

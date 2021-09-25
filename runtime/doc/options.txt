@@ -1680,6 +1680,65 @@ A jump table for the options with a short description can be found at |Q_op|.
 			The rest of the option value will be used for
 			{pattern}, this must be the last entry.
 
+						*'clcompletefunc'* *'clcfu'*
+'clcompletefunc' 'clcfu'	string	(default: empty)
+			global
+			{not in Vi}
+			{not available when compiled without the |+eval|
+			or |+cmdline_compl| features}
+	This option specifies a function to be used for Command-line mode
+	completion with CTRL-X. |c_CTRL-X|
+	See |complete-functions| for an explanation of how the function is
+	invoked and what it should return.
+	This option cannot be set from a |modeline| or in the |sandbox|, for
+	security reasons.
+
+						*'clcompleteopt'* *'clcot'*
+'clcompleteopt' 'clcot'	string	(default: "menuone,noinsert")
+			global
+			{not available when compiled without the
+			|+cmdline_compl| feature}
+			{not in Vi}
+	A comma separated list of options for Command-line mode completion
+	|cmdline-completion|.  The supported values are:
+
+	   menu	    Use a popup menu to show the possible completions.  The
+		    menu is only shown when there is more than one match and
+		    sufficient colors are available.  |ins-completion-menu|
+
+	   menuone  Use the popup menu also when there is only one match.
+		    Useful when there is additional information about the
+		    match, e.g., what file it comes from.
+
+	   noinsert Do not insert any text for a match until the user selects
+		    a match from the menu. Only works in combination with
+		    "menu" or "menuone". No effect if "longest" is present.
+
+	   noselect Do not select a match in the menu, force the user to
+		    select one from the menu. Only works in combination with
+		    "menu" or "menuone".
+
+						*'clpumheight'* *'clph'*
+'clpumheight' 'clph'	number	(default 0)
+			global
+			{not available when compiled without the
+			|+cmdline_compl| feature}
+			{not in Vi}
+	Determines the maximum number of items to show in the popup menu for
+	Command-line mode completion.  When zero as much space as available is
+	used.
+	|cmdline-completion-menu|.
+
+						*'clpumwidth'* *'clpw'*
+'clpumwidth' 'clpw'		number	(default 15)
+			global
+			{not available when compiled without the
+			|+cmdline_compl| feature}
+			{not in Vi}
+	Determines the minimum width to use for the popup menu for
+	Command-line mode completion.
+	|cmdline-completion-menu|.
+
 						*'cmdheight'* *'ch'*
 'cmdheight' 'ch'	number	(default 1)
 			global
@@ -4081,10 +4140,14 @@ A jump table for the options with a short description can be found at |Q_op|.
 	|hl-SpellCap|	 P  word that should start with capital |spell|
 	|hl-SpellRare|	 R  rare word |spell|
 	|hl-SpellLocal|	 L  word from other region |spell|
-	|hl-Pmenu|	 +  popup menu normal line
-	|hl-PmenuSel|	 =  popup menu selected line
-	|hl-PmenuSbar|	 x  popup menu scrollbar
-	|hl-PmenuThumb|	 X  popup menu scrollbar thumb
+	|hl-Pmenu|	 +  Insert mode popup menu normal line
+	|hl-PmenuSel|	 =  Insert mode popup menu selected line
+	|hl-PmenuSbar|	 x  Insert mode popup menu scrollbar
+	|hl-PmenuThumb|	 X  Insert mode popup menu scrollbar thumb
+	|hl-ClPmenu|	 0  Command-line mode popup menu normal line
+	|hl-ClPmenuSel|	 1  Command-line mode popup menu selected line
+	|hl-ClPmenuSbar|   y  Command-line mode popup menu scrollbar
+	|hl-ClPmenuThumb|  Y  Command-line mode popup menu scrollbar thumb
 
 	The display modes are:
 		r	reverse		(termcap entry "mr" and "me")
@@ -8899,12 +8962,21 @@ A jump table for the options with a short description can be found at |Q_op|.
 	"list:lastused" When more than one buffer matches, list all matches
 			and sort buffers by time last used (other than the
 			current buffer).
+	If you compiled with |+clpum| feature, you can use following value.
+	"popup"		When 'wildmenu' is enabled, complete part of a keyword
+			or line that has been typed.
+
+	Can not be mixed "full" and "popup".  The later value is ignored.
 
 	Examples: >
 		:set wildmode=full
 <	Complete first full match, next match, etc.  (the default) >
+		:set wildmode=popup
+<	Complete full match using popup menu >
 		:set wildmode=longest,full
 <	Complete longest common string, then each full match >
+		:set wildmode=longest,popup
+<	Complete longest common string, then each full match using popup menu >
 		:set wildmode=list:full
 <	List all matches and complete each full match >
 		:set wildmode=list,full

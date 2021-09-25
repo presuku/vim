@@ -40,4 +40,10 @@ int get_list_range(char_u **str, int *num1, int *num2);
 char *check_cedit(void);
 char_u *script_get(exarg_T *eap, char_u *cmd);
 void get_user_input(typval_T *argvars, typval_T *rettv, int inputdialog, int secret);
+void clpum_completeopt_was_set();
+int clpum_compl_active(void);
+void clpum_compl_delete(cmdline_info_T *cclp);
+void clpum_compl_insert(void);
+void clpum_compl_restart(int redraw);
+int get_cmdline_len(void);
 /* vim: set ft=c : */
