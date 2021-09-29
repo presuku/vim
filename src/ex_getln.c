@@ -2875,52 +2875,41 @@ getcmdline_prompt(
 check_opt_wim(void)
 {
     char_u	new_wim_flags[4];
-    char_u	*p = p_wim;
+    char_u	*p;
     int		i;
     int		idx = 0;
-    int		len;
-    static struct {
-	char *value;
-	int flags;
-    } p_wim_info[] = {
-	{ "", 0 },
-#ifdef FEAT_CLPUM
-	{ "popup", WIM_POPUP | WIM_FULL },
-#endif
-	{ "full", WIM_FULL },
-	{ "longest", WIM_LONGEST },
-	{ "longest:full", WIM_LONGEST | WIM_FULL },
-	{ "list", WIM_LIST },
-	{ "list:full", WIM_LIST | WIM_FULL },
-	{ "list:longest", WIM_LIST | WIM_LONGEST },
-	{ "lastused", WIM_BUFLASTUSED },
-	{ NULL, 0 }
-    };
 
     for (i = 0; i < 4; ++i)
 	new_wim_flags[i] = 0;
 
-    while (*p)
+    for (p = p_wim; *p; ++p)
     {
-	for (i = 0; ; ++i)
+	for (i = 0; ASCII_ISALPHA(p[i]); ++i)
+	    ;
+	if (p[i] != NUL && p[i] != ',' && p[i] != ':')
+	    return FAIL;
+	if (i == 7 && STRNCMP(p, "longest", 7) == 0)
+	    new_wim_flags[idx] |= WIM_LONGEST;
+	else if (i == 4 && STRNCMP(p, "full", 4) == 0)
+	    new_wim_flags[idx] |= WIM_FULL;
+	else if (i == 4 && STRNCMP(p, "list", 4) == 0)
+	    new_wim_flags[idx] |= WIM_LIST;
+	else if (i == 8 && STRNCMP(p, "lastused", 8) == 0)
+	    new_wim_flags[idx] |= WIM_BUFLASTUSED;
+#ifdef FEAT_CLPUM
+	else if (i == 5 && STRNCMP(p, "popup", 5) == 0)
+	    new_wim_flags[idx] |= WIM_POPUP;
+#endif
+	else
+	    return FAIL;
+	p += i;
+	if (*p == NUL)
+	    break;
+	if (*p == ',')
 	{
-	    if (p_wim_info[i].value == NULL)	/* p not found in p_wim_info */
+	    if (idx == 3)
 		return FAIL;
-
-	    len = (int)STRLEN(p_wim_info[i].value);
-	    if (STRNCMP(p_wim_info[i].value, p, len) == 0
-		    && (p[len] == ',' || p[len] == NUL))
-	    {
-		new_wim_flags[idx] = p_wim_info[i].flags;
-		if (p[len] == ',')
-		{
-		    if (idx == 3)
-			return FAIL;
-		    ++idx;
-		}
-		p += len + (p[len] == ',');
-		break;		/* check next item in p list */
-	    }
+	    ++idx;
 	}
     }
 
