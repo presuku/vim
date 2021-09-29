@@ -4473,6 +4473,7 @@ get_cmdline_firstc(void)
     return ccline.cmdfirstc;
 }
 
+#ifdef FEAT_CLPUM
 /*
  * Get the current command line length.
  * Only works when the command line is being edited.
@@ -4487,6 +4488,7 @@ get_cmdline_len(void)
 	return -1;
     return p->cmdlen;
 }
+#endif
 
 /*
  * Get indices "num1,num2" that specify a range within a list (not a range of
