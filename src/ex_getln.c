@@ -5853,7 +5853,6 @@ clpum_compl_prep(int c)
     {
 	clpum_ctrl_x_mode = (c == Ctrl_X);
 	edit_submode = NULL;
-	showmode();
     }
     else
     {
