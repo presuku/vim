@@ -4142,8 +4142,6 @@ redrawcmd(void)
     void
 compute_cmdrow(void)
 {
-    if (State == CMDLINE)
-	return;
 #ifdef FEAT_CLPUM
     if (clpum_compl_started)
 	return;
