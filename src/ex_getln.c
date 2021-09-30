@@ -2051,7 +2051,11 @@ getcmdline_int(
 	}
 
 #ifdef FEAT_WILDMENU
+#ifdef FEAT_CLPUM
 	c = wildmenu_process_key(clpum_compl_started, &ccline, c, &xpc);
+#else
+	c = wildmenu_process_key(&ccline, c, &xpc);
+#endif
 #endif
 
 #ifdef FEAT_CLPUM
