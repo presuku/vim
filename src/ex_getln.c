@@ -4839,8 +4839,6 @@ open_cmdwin(void)
 }
 #endif // FEAT_CMDWIN
 
-static cmdline_info_T *get_ccline_ptr(void);
-
 /*
  * Used for commands that either take a simple command string argument, or:
  *	cmd << endmarker
