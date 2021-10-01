@@ -114,7 +114,9 @@ static expand_T	*clpum_compl_xp;
 
 static int  clpum_compl_opt_refresh_always = FALSE;
 
+static int vim_is_clpum_key(int c);
 static int  clpum_compl_accept_char(int c);
+static int clpum_compl_add_infercase(char_u *str, int len, int icase, char_u *fname, int dir, int flags);
 static int  clpum_compl_add(char_u *str, int len, int icase, char_u *fname, char_u **cptext, int cdir, int flags, int adup);
 static int  clpum_compl_equal(clpum_compl_T *match, char_u *str, int len);
 static void clpum_compl_add_matches(int num_matches, char_u **matches, int icase);
@@ -4883,7 +4885,7 @@ script_get(exarg_T *eap UNUSED, char_u *cmd UNUSED)
  * Is the character 'c' a valid key to go to or keep us in CTRL-X mode?
  * This depends on the current mode.
  */
-    int
+    static int
 vim_is_clpum_key(int c)
 {
     /* Accept <PageUp> and <PageDown> if the popup menu is visible. */
@@ -4913,7 +4915,7 @@ clpum_compl_accept_char(int c)
  * text is inferred, ie this tries to work out what case you probably wanted
  * the rest of the word to be in -- webb
  */
-    int
+    static int
 clpum_compl_add_infercase(
     char_u	*str,
     int		len,
@@ -5248,7 +5250,7 @@ clpum_compl_make_cyclic(void)
  * 'clcompleteopt' value.
  */
     void
-clpum_completeopt_was_set()
+clpum_completeopt_was_set(void)
 {
     clpum_compl_no_insert = FALSE;
     clpum_compl_no_select = FALSE;

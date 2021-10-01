@@ -6,4 +6,5 @@ void clpum_clear(void);
 int clpum_visible(void);
 int clpum_get_height(void);
 void clpum_compl_show_pum(void);
+void clpum_completeopt_was_set(void);
 /* vim: set ft=c : */
