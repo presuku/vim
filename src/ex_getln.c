@@ -2189,6 +2189,10 @@ getcmdline_int(
 #endif
 	   ))
 	{
+#ifdef FEAT_CLPUM
+	    if (curtab->tp_ch_used > 1 && msg_scrolled)
+		update_screen(0);
+#endif
 	    res = cmdline_wildchar_complete(c, firstc != '@', &did_wild_list,
 		    &wim_index, &xpc, &gotesc);
 	    if (res == CMDLINE_CHANGED)
