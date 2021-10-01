@@ -116,7 +116,9 @@ static int  clpum_compl_opt_refresh_always = FALSE;
 
 static int vim_is_clpum_key(int c);
 static int  clpum_compl_accept_char(int c);
+#ifdef FEAT_CLPUM_TODO
 static int clpum_compl_add_infercase(char_u *str, int len, int icase, char_u *fname, int dir, int flags);
+#endif
 static int  clpum_compl_add(char_u *str, int len, int icase, char_u *fname, char_u **cptext, int cdir, int flags, int adup);
 static int  clpum_compl_equal(clpum_compl_T *match, char_u *str, int len);
 static void clpum_compl_add_matches(int num_matches, char_u **matches, int icase);
@@ -4913,6 +4915,7 @@ clpum_compl_accept_char(int c)
     return vim_isprintc(c) && !VIM_ISWHITE(c);
 }
 
+#ifdef FEAT_CLPUM_TODO
 /*
  * This is like clpum_compl_add(), but if 'ic' and 'inf' are set, then the
  * case of the originally typed text is used, and the case of the completed
@@ -5067,6 +5070,7 @@ clpum_compl_add_infercase(
     }
     return clpum_compl_add(str, len, icase, fname, NULL, dir, flags, FALSE);
 }
+#endif
 
 /*
  * Add a match to the list of matches.
