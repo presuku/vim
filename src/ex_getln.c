@@ -6123,7 +6123,10 @@ clpum_compl_get_exp(pos_T *ini UNUSED)
 	    if (expand_cmdline(clpum_compl_xp, clpum_compl_pattern,
 			(int)STRLEN(clpum_compl_pattern),
 					&num_matches, &matches) == EXPAND_OK)
+	    {
+		tilde_replace(clpum_compl_xp->xp_pattern, num_matches, matches);
 		clpum_compl_add_matches(num_matches, matches, FALSE);
+	    }
 	}
 
 	/* check if clpum_compl_curr_match has changed, (e.g. other type of
