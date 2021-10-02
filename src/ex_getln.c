@@ -2192,7 +2192,8 @@ getcmdline_int(
 	   ))
 	{
 #ifdef FEAT_CLPUM
-	    if (curtab->tp_ch_used > 1 && msg_scrolled)
+	    if (wim_flags[wim_index] & WIM_POPUP && p_wmnu
+		&& curtab->tp_ch_used > 1 && msg_scrolled)
 		update_screen(0);
 #endif
 	    res = cmdline_wildchar_complete(c, firstc != '@', &did_wild_list,
